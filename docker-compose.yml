@@ -1,0 +1,35 @@
+services:
+  copyparty:
+    image: docker.io/copyparty/ac:latest
+    container_name: copyparty
+    restart: unless-stopped
+
+    # rootless podman: uid 0 inside the container is your host user, so leave 0
+    # Synology/rootful Docker: use the NAS account's numeric UID/GID in .env
+    user: "${PUID:-0}:${PGID:-0}"
+
+    ports:
+      - "${PORT:-3923}:3923"
+
+    volumes:
+      - ./cfg:/cfg:z                     # copyparty.conf, theme/, hists/
+      - type: bind
+        source: ${SHARE_DIR:-/volume1/edi_public/}
+        target: /w
+        read_only: true
+        bind:
+          create_host_path: false
+
+    environment:
+      PYTHONUNBUFFERED: 1
+      LD_PRELOAD: /usr/lib/libmimalloc-secure.so.2
+
+    stop_grace_period: 15s  # let the thumbnailer finish up after shutdown
+
+    healthcheck:
+      # "/._" keeps it out of the logs (matches the default --lf-url filter)
+      test: ["CMD-SHELL", "wget --spider -q 127.0.0.1:3923/?reset=/_"]
+      interval: 1m
+      timeout: 2s
+      retries: 5
+      start_period: 15s

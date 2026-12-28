@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;700&display=swap');
+
+html.f {
+	color-scheme: dark;
+	--bg: #0a0a0a; --bg-subtle: #111111; --bg-box: #0f0f0f; --bg-hover: #1a1a1a;
+	--fg: #c8c8c8; --fg-bright: #ffffff; --fg-muted: #888888; --fg-dim: #555555;
+	--border: #222222; --border-light: #333333;
+	--accent: #a855f7; --accent-dim: rgba(168,85,247,.12); --accent-glow: rgba(168,85,247,.35);
+	--grad-a: #fff; --grad-b: #ffffff80;
+}
+html.f.fy {
+	color-scheme: light;
+	--bg: #ffffff; --bg-subtle: #faf5ff; --bg-box: #ffffff; --bg-hover: #f3e8ff;
+	--fg: #6b21a8; --fg-bright: #3b0764; --fg-muted: #8b5cf6; --fg-dim: #a855f7;
+	--border: #f3e8ff; --border-light: #e9d5ff;
+	--accent: #7e22ce; --accent-dim: rgba(126,34,206,.12); --accent-glow: rgba(168,85,247,.3);
+	--grad-a: #3b0764; --grad-b: #3b076480;
+}
+
+/* copyparty's variable names, fed from the tokens above */
+html.f.f {
+	--font-main: 'Funnel Sans', sans-serif; --font-mono: 'Funnel Sans', monospace;
+	--bgg: var(--bg); --bg-d1: var(--bg); --bg-d2: var(--bg-box); --bg-d3: var(--bg); --bg-max: var(--bg);
+	--bg-u1: var(--bg-box); --bg-u2: var(--bg-box); --bg-u3: var(--bg-subtle); --bg-u4: var(--bg-hover);
+	--bg-u5: var(--border-light); --bg-u6: var(--border-light);
+	--row-alt: var(--bg-box); --tree-bg: var(--bg);
+	--fg-max: var(--fg-bright); --fg2-max: var(--fg-bright); --fg-weak: var(--fg-muted);
+	--a: var(--accent); --a-b: var(--accent); --a-hil: var(--fg-bright); --a-dark: var(--accent); --a-gray: var(--fg-dim);
+	--tab-alt: var(--fg-dim); --chk-fg: var(--accent); --scroll: var(--accent);
+	--btn-fg: var(--fg); --btn-bg: var(--bg-box); --btn-h-fg: var(--accent); --btn-h-bg: var(--accent-dim);
+	--btn-1-fg: var(--bg); --btn-1-bg: var(--accent); --btn-1h-fg: var(--bg); --btn-1h-bg: var(--accent);
+	--sz-b: var(--fg-muted); --sz-k: var(--fg-muted); --sz-m: var(--fg-muted); --sz-g: var(--fg-muted);
+	--g-bg: var(--bg-subtle); --g-b1: var(--border); --g-b2: var(--border); --g-g1: var(--bg-subtle); --g-g2: var(--bg-subtle);
+	--g-f-bg: var(--bg-subtle); --g-f-b1: var(--border); --g-fg: var(--fg-bright); --g-dfg: var(--fg-bright); --g-f-fg: var(--fg-bright);
+	--g-sel-bg: var(--accent-dim); --g-sel-b1: var(--accent); --g-sel-sh: transparent;
+}
+
+html.f, html.f body, html.f a { text-shadow: none; }
+html.f body { background: var(--bg); color: var(--fg); font-family: var(--font-main); line-height: 1.6; }
+html.f ::selection { background: var(--accent); color: var(--bg); }
+html.f a { transition: color .15s; }
+html.f ::-webkit-scrollbar-track { background: var(--bg); }
+html.f ::-webkit-scrollbar-thumb { background: var(--accent); }
+
+/* .xanga-header / .gradient */
+html.f #path a {
+	font-weight: 700; letter-spacing: -.01em;
+	background: linear-gradient(to bottom, var(--grad-a), var(--grad-b));
+	-webkit-background-clip: text; background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+html.f #path {
+	box-shadow: none; background: none;
+	display: block; margin: 1.3em 0 -.2em; box-sizing: border-box;
+}
+html.f #path #entree { margin-left: 0; }
+
+/* .xanga-nav */
+html.f #ops {
+	margin: 2.4em 0 0; box-sizing: border-box;
+	box-shadow: none; background: none;
+}
+html.f .btn, html.f #treeh .btn, html.f .ntree + .btn {
+	border: 1px solid var(--border); border-radius: 0; box-shadow: none;
+	font-weight: 700; text-transform: uppercase;
+	transition: background .15s, color .15s, border-color .15s, transform .1s;
+}
+html.f .btn:hover, html.f .btn.on { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+html.f .btn:active { transform: scale(.96); }
+
+/* Center the breadcrumb layout; the open tree supplies its own content offset. */
+html.f#ht_brw body { padding-top: 1.5em; }
+html.f:not(:has(#tree[style*="display: block"])) :is(#ops, #path, #wrap) {
+	width: calc(100% - 2em); max-width: 800px;
+	margin-inline: auto; padding-inline: 0;
+}
+html.f:not(:has(#tree[style*="display: block"])) #wrap {
+	margin-block: 1.8em 0;
+}
+
+/* .post and .card-header */
+html.f #files {
+	width: 100%; margin: 1em 0;
+	background: var(--bg-box); border: 1px solid var(--border);
+	border-collapse: separate; border-spacing: 0; transition: border-color .2s;
+}
+html.f #files:hover { border-color: var(--border-light); }
+html.f.f #files th, html.f.f #files td {
+	background: var(--bg-box); border: 0; border-bottom: 1px solid var(--border);
+	border-radius: 0; box-shadow: none; padding: 6px 10px; font-size: 13px;
+}
+html.f.f #files thead th { font-size: 12px; font-weight: 700; text-transform: uppercase; text-align: left; color: var(--fg); }
+html.f.f #files tbody tr:last-child td { border-bottom: 0; }
+html.f.f #files tbody tr:hover td { background: var(--bg-subtle); }
+html.f #files tbody td:nth-child(2) { width: 100%; }
+html.f #files tbody td { white-space: nowrap; }
+html.f #files tbody td:nth-child(n+3) { color: var(--fg-muted); font-size: 11px; }
+
+/* README below the file list */
+html.f #epi.logue.mdo { border: 0; margin: 1.25em 0; padding: 0; }
+html.f #epi.logue.mdo::before { display: none; }
+html.f #epi.logue.mdo > iframe {
+	display: block; max-width: none; border: 0; border-radius: 0; margin: 0;
+}
+html.f .drive-readme {
+	padding: 1em clamp(.75em, 3vw, 1.5em); border: 1px solid var(--border);
+	background: var(--bg-box); color: var(--fg); overflow-wrap: anywhere;
+}
+html.f .drive-readme :is(h1, h2) {
+	color: var(--fg-bright); margin: 0 0 .4em; padding: 0;
+	background: none; border: 0; border-radius: 0; font-weight: 700; text-align: left;
+}
+html.f .drive-readme h1 { font-size: 1.65em; }
+html.f .drive-readme h2 { font-size: 1.15em; margin-top: 1.2em; }
+html.f .drive-readme p { margin: 0 0 .8em; }
+html.f .drive-readme details { border: 1px solid var(--border); margin-top: .45em; }
+html.f .drive-readme summary {
+	padding: .5em .75em; background: var(--bg-subtle); color: var(--fg-bright);
+	border-radius: 0; cursor: pointer; font-weight: 700;
+}
+html.f .drive-readme summary::marker { color: var(--accent); }
+html.f .drive-readme summary:hover,
+html.f .drive-readme details[open] > summary { background: var(--accent-dim); }
+html.f .drive-readme :is(summary, a, pre):focus { box-shadow: none; }
+html.f .drive-readme ol { padding-inline: 2em .8em; }
+html.f .drive-readme li + li { margin-top: .45em; }
+html.f .drive-readme pre {
+	padding: .6em .75em; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+html.f .drive-readme :is(pre, code) {
+	background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 0;
+	color: var(--fg-bright); font-family: ui-monospace, monospace;
+}
+html.f .drive-readme pre code { padding: 0; background: none; border: 0; white-space: inherit; }
+html.f .drive-readme a {
+	color: var(--accent); padding: 0; background: none; border: 0; border-radius: 0;
+	text-decoration: underline; text-underline-offset: .16em;
+}
+
+/* sidebar */
+html.f #tree, html.f #treeh { background: var(--bg); box-shadow: none; }
+html.f #tree { border-right: 1px solid var(--border); }
+html.f #tree li { border: 0; }
+html.f .ntree a.hl { background: var(--accent); color: var(--bg); }
+
+/* .explore-card for grid view */
+html.f #ggrid > a {
+	border: 1px solid var(--border); border-radius: 0; background: var(--bg-subtle); box-shadow: none;
+	transition: border-color .15s, background .15s, transform .15s, box-shadow .15s;
+}
+html.f #ggrid > a:hover {
+	border-color: var(--accent); background: var(--accent-dim);
+	transform: translateY(-2px); box-shadow: 0 4px 12px #a855f726;
+}
+
+/* inputs */
+html.f input[type="text"], html.f input[type="password"], html.f select, html.f textarea {
+	background: var(--bg); border: 1px solid var(--border); border-radius: 0; color: var(--fg);
+}
+html.f input:focus, html.f select:focus, html.f textarea:focus {
+	outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-dim);
+}
+
+html.f #widget #wtoggle, html.f #widgeti { background: var(--bg-box); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { html.f * { transition: none; } }
+
+html.f .ntree a, html.f .ntree a.hl { border-radius: 0; }
+html.f #treeh .btn { margin: 0 .1em; padding-left: .4em; padding-right: .4em; }
+/* .xanga-footer */
+html.f #wfp { font-size: 11px; }
+html.f #wfp a { font-size: 11px; color: var(--fg-dim); }
+html.f #wfp a:hover { color: var(--accent); }
+
+/* headings line up with their columns */
+html.f.f #files thead th:first-child { text-align: center; }
+html.f.f #files thead th:nth-child(3) { text-align: right; }
+
+/* space between a heading and its sort arrow */
+html.f.f #files thead th:after { margin-left: .6em; }
+
+html.f.f { --sort-1: var(--accent); --sort-2: var(--fg-muted); }
+
+/* ---- control panel, errors, connect, shares ---- */
+#ht_spl :is(#b, #l, #l + div),
+#ht_spl #wrap:has(> #msg > :is(#p, #n)) > :not(#msg) { display: none; }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) { background: var(--bg); color: var(--fg); font-family: var(--font-main); }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) :is(h1, h2, h3) { color: var(--fg-bright); border-color: var(--border); font-weight: 700; }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) a {
+	color: var(--accent); background: var(--bg-box); border: 1px solid var(--border);
+	border-radius: 0; box-shadow: none;
+}
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) a:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) :is(#repl, #pb a) { background: none; border: 0; }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) input {
+	color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 0;
+}
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) input::placeholder { color: var(--fg-muted); }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) input:focus { outline: none; border-color: var(--accent); }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) :is(pre, code) { color: var(--fg); background: var(--bg-subtle); border-color: var(--border); border-radius: 0; }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) :is(pre b, code b) { color: var(--accent); border-color: var(--accent); text-shadow: none; }
+html.f.f:is(#ht_spl, #ht_shr, #ht_svc) :is(th, .num) { background: var(--bg); border-color: var(--border); }
+
+/* ---- message pages ---- */
+html#ht_msg, html#ht_msg body { background: #0a0a0a; color: #c8c8c8; font-family: 'Funnel Sans', sans-serif; }
+html#ht_msg a { color: #a855f7; background: none; }
+
+/* ---- markdown viewer and editors (dark) ---- */
+html.z:is(#ht_md, #ht_mde), html.z:is(#ht_md, #ht_mde) body,
+html.z:is(#ht_md, #ht_mde) :is(#mw, #mp, #mtw, #mt, #toc, #mn, #mh, .mdo, .CodeMirror, .editor-toolbar) {
+	background: #0a0a0a; color: #c8c8c8; border-color: #222; box-shadow: none; text-shadow: none;
+}
+html.z:is(#ht_md, #ht_mde) body { font-family: 'Funnel Sans', sans-serif; }
+html.z:is(#ht_md, #ht_mde) :is(a, #mn a, #mh a, #toc a, .mdo a) { color: #a855f7; background: none; border-color: #222; }
+html.z:is(#ht_md, #ht_mde) #toc a.act { color: #0a0a0a; background: #a855f7; }
+html.z:is(#ht_md, #ht_mde) .mdo :is(h1, h2, h3, h4) { color: #fff; background: #0f0f0f; border-color: #222; box-shadow: none; }
+html.z:is(#ht_md, #ht_mde) .mdo :is(pre, code) { background: #111; color: #c8c8c8; border-color: #222; }
+html.z:is(#ht_md, #ht_mde) .editor-toolbar > button { color: #c8c8c8; }
+html.z:is(#ht_md, #ht_mde) .editor-toolbar > button:is(:hover, .active) { background: #1a1a1a; border-color: #a855f7; }
+
+/* ---- popups: info, ok, warning, error ---- */
+html.f.f #toast, html.f.f #toast:is(.inf,.ok,.warn,.err) {
+	background: var(--bg-box); color: var(--fg); border: 1px solid var(--border-light);
+	border-left: 3px solid var(--accent); border-radius: 0; box-shadow: 0 4px 12px #0008; text-shadow: none;
+}
+html.f.f #toast:is(.inf,.ok,.warn,.err) :is(#toastc, #toastt) { background: var(--accent); }
+
+/* ---- grid: placeholder tiles (class added by drive.js) ---- */
+html.f.f #ggrid img.ph {
+	/* takes each pixel's brightest channel, so every hue maps to the same two colors */
+	filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix in='SourceGraphic' values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 1 0' result='r'/%3E%3CfeColorMatrix in='SourceGraphic' values='0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 1 0' result='g'/%3E%3CfeColorMatrix in='SourceGraphic' values='0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1 0' result='b'/%3E%3CfeBlend mode='lighten' in='r' in2='g' result='m'/%3E%3CfeBlend mode='lighten' in='m' in2='b'/%3E%3CfeColorMatrix values='.814 0 0 0 -.154 0 .347 0 0 -.014 0 0 1.257 0 -.287 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#f");
+}
+
+/* ---- phones ---- */
+@media (max-width: 640px) {
+	html.f.f #files { margin: .5em 0; width: 100%; }
+	html.f.f #files td, html.f.f #files th { padding: 6px 4px; }
+	html.f.f #files tbody td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* ---- now playing row and player controls ---- */
+html.f.f #files tbody tr.play td { background: var(--accent-dim); color: var(--fg-bright); }
+html.f.f #files tbody tr.play a { color: var(--fg-bright); background: none; }
+html.f.f :is(#barbuf, #barpos) { filter: hue-rotate(175deg) saturate(1.35); }
+html.f.f #pvol { filter: grayscale(1) sepia(1) hue-rotate(220deg) saturate(3); }
+
+/* focus ring */
+html.f.f *:focus, html.f.f *:focus+label { outline-color: var(--accent) !important; border-color: var(--accent) !important; }

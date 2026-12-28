@@ -1,0 +1,5 @@
+.env
+cfg/hists/
+cfg/copyparty/
+/data/*
+!/data/README.md
